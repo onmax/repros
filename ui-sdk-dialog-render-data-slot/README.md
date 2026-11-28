@@ -6,7 +6,7 @@ Escape still closes the popup, but only through the document-level fallback: the
 
 With ui-sdk's own `data-slot` (`dialog-content`, `drawer-content`), both work.
 
-Tested on Linux with Node 24.21.0, pnpm 12.18.0 and Playwright 1.63.0 Chromium.
+Tested on Linux with Node 24.21.0, pnpm 12.18.0 and Playwright 1.63.0 Chromium (headless shell build 1243).
 The lockfile pins `@ui-sdk/vue` and `@ui-sdk/core` 0.1.0-beta.19 (the newest release, unpatched), Vue 3.5.46, `@vitejs/plugin-vue` 6.0.11 and Vite 8.3.8.
 The page runs as a production build (`vite build`, then `vite preview` on port 5392).
 
@@ -16,7 +16,7 @@ cd repros/ui-sdk-dialog-render-data-slot
 bash verify.sh
 ```
 
-`verify.sh` installs from the lockfile, builds, serves, drives Chromium, stops the server and checks the port is free.
+`verify.sh` installs from the lockfile, downloads the Playwright Chromium it needs, builds, serves, drives Chromium, stops the server and checks the port is free.
 It exits 0 when the controls pass and the bug reproduces:
 
 ```text
