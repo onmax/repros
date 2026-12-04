@@ -1,5 +1,7 @@
 # nf3: a Nitro Node build cannot load `mdream`'s native binding
 
+Fix: unjs/nf3#84.
+
 A Nitro app that imports `mdream` builds for Node without errors, and the built server stops at startup with `Cannot find native binding`.
 
 ## Environment
