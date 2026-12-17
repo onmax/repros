@@ -1,0 +1,4 @@
+# rolldown 1.5.1 is a day old, and pnpm waits longer than that before it installs a release.
+minimumReleaseAgeExclude:
+  - rolldown
+  - "@rolldown/*"
