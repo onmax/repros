@@ -1,0 +1,11 @@
+{
+  "name": "rolldown-duplicated-export",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "verify": "node verify.mjs"
+  },
+  "dependencies": {
+    "rolldown": "1.5.1"
+  }
+}
