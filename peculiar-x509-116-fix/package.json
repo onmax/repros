@@ -1,0 +1,1 @@
+{ "name": "x509-edge-repro", "private": true, "scripts": { "deploy": "wrangler deploy" }, "dependencies": { "@peculiar/x509": "^1.14.2" }, "devDependencies": { "wrangler": "^3" }, "pnpm": { "patchedDependencies": { "@peculiar/x509@1.14.2": "patches/@peculiar__x509@1.14.2.patch" } } }
