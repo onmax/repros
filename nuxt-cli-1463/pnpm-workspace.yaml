@@ -1,0 +1,2 @@
+overrides:
+  "@nuxt/cli": "https://pkg.pr.new/@nuxt/cli@4186332"

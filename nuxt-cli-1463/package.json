@@ -1,0 +1,16 @@
+{
+  "name": "nuxt-cli-tui-nuxt5-impound-repro",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@10.33.2",
+  "scripts": {
+    "dev": "nuxt dev",
+    "dev:plain": "nuxt dev --no-tui"
+  },
+  "dependencies": {
+    "nuxt": "npm:nuxt-nightly@5.0.0-29746924.1554961a"
+  },
+  "engines": {
+    "node": ">=24.0.0"
+  }
+}
