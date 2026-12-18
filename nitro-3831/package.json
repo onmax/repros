@@ -1,0 +1,31 @@
+{
+  "name": "nitro-binary-cache-repro",
+  "version": "1.0.0",
+  "description": "Repro for nitro binary cache corruption (https://github.com/nitrojs/nitro/issues/3831)",
+  "type": "module",
+  "scripts": {
+    "dev": "nitro dev",
+    "build": "nitro build",
+    "preview": "nitro preview",
+    "test": "vitest run"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "packageManager": "pnpm@10.15.1",
+  "dependencies": {
+    "h3": "2.0.1-rc.2",
+    "nitro": "3.0.0",
+    "unstorage": "^1.17.3",
+    "vitest": "^4.0.14"
+  },
+  "pnpm": {
+    "onlyBuiltDependencies": [
+      "esbuild"
+    ]
+  },
+  "devDependencies": {
+    "@types/node": "^24.10.1",
+    "typescript": "^5.9.3"
+  }
+}

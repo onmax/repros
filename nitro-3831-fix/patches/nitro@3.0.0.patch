@@ -1,0 +1,37 @@
+diff --git a/dist/runtime/internal/cache.mjs b/dist/runtime/internal/cache.mjs
+index b5051fc732fc37bbfd2111b229e68e7a98449e7f..6a1eae492cfec2a3f36ab1aefd7344760f75e43d 100644
+--- a/dist/runtime/internal/cache.mjs
++++ b/dist/runtime/internal/cache.mjs
+@@ -177,9 +177,10 @@ export function defineCachedEventHandler(handler, opts = defaultCacheOptions())
+       }
+       const rawValue = await handler(event);
+       const res = await toResponse(rawValue, event);
+-      const body = await res.text();
++      const buffer = await res.arrayBuffer();
++      const bodyBase64 = Buffer.from(buffer).toString("base64");
+       if (!res.headers.has("etag")) {
+-        res.headers.set("etag", `W/"${hash(body)}"`);
++        res.headers.set("etag", `W/"${hash(bodyBase64)}"`);
+       }
+       if (!res.headers.has("last-modified")) {
+         res.headers.set("last-modified", (/* @__PURE__ */ new Date()).toUTCString());
+@@ -204,7 +205,8 @@ export function defineCachedEventHandler(handler, opts = defaultCacheOptions())
+         status: res.status,
+         statusText: res.statusText,
+         headers: Object.fromEntries(res.headers.entries()),
+-        body
++        body: bodyBase64,
++        _isBinary: true
+       };
+       return cacheEntry;
+     },
+@@ -225,7 +227,8 @@ export function defineCachedEventHandler(handler, opts = defaultCacheOptions())
+     })) {
+       return;
+     }
+-    return new FastResponse(response.body, {
++    const responseBody = response._isBinary ? Buffer.from(response.body, "base64") : response.body;
++    return new FastResponse(responseBody, {
+       status: response.status,
+       statusText: response.statusText,
+       headers: response.headers
